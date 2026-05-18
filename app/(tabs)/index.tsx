@@ -1,13 +1,25 @@
-﻿import { useEffect, useState } from 'react'
+﻿import { useEffect, useState, useLayoutEffect } from 'react'
 import { View, Text, TextInput, Button, Alert, StyleSheet } from 'react-native'
-import { supabase } from'../../supabaseClient'
+import { useNavigation } from 'expo-router'
+
+import { supabase } from '../../supabaseClient'
 import Home from '../Home.js'
-import { KeyboardAvoidingView, Platform } from 'react-native'
 
 export default function App() {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [user, setUser] = useState<any>(null)
+
+    const navigation = useNavigation()
+
+    // Hides navigation bar 
+    useLayoutEffect(() => {
+        navigation.getParent()?.setOptions({
+            tabBarStyle: {
+                display: user ? 'flex' : 'none',
+            },
+        })
+    }, [user])
 
     useEffect(() => {
         supabase.auth.getUser().then(({ data }) => {
@@ -41,7 +53,26 @@ export default function App() {
             password,
         })
 
-        if (error) Alert.alert('Error', error.message)
+        if (error) Alert.alert('Error', 'incorrect email or password')
+    }
+
+    const resetPassword = async () => {
+
+        if (!email) {
+            Alert.alert('Reset Password', 'Please enter your email first')
+            return
+        }
+
+        const { error } = await supabase.auth.resetPasswordForEmail(email)
+
+        if (error) {
+            Alert.alert('Error', error.message)
+        } else {
+            Alert.alert(
+                'Password Reset',
+                'If an account exists for this email, a reset link has been sent.'
+            )
+        }
     }
 
     const signOut = async () => {
@@ -49,15 +80,11 @@ export default function App() {
     }
 
     if (user) {
-            return <Home user={user} signOut={signOut} />
-        
+        return <Home user={user} signOut={signOut} />
     }
 
     return (
-        <KeyboardAvoidingView
-            style={styles.container}
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        >
+        <View style={styles.container}>
             <Text style={styles.title}>Car Deal Scanner</Text>
 
             <Text style={styles.label}>Email</Text>
@@ -83,9 +110,13 @@ export default function App() {
 
             <View style={{ height: 15 }} />
             <Button title="Sign Up" onPress={signUp} />
+
             <View style={{ height: 10 }} />
             <Button title="Login" onPress={signIn} />
-        </KeyboardAvoidingView>
+
+            <View style={{ height: 10 }} />
+            <Button title="Forgot Password?" onPress={resetPassword} />
+        </View>
     )
 }
 
@@ -94,28 +125,28 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'center',
         padding: 20,
-        backgroundColor: '#000', // black background
+        backgroundColor: '#000',
     },
     title: {
         fontSize: 26,
         fontWeight: 'bold',
         marginBottom: 30,
         textAlign: 'center',
-        color: '#fff', // white text
+        color: '#fff',
     },
     label: {
         marginBottom: 5,
         fontWeight: '600',
-        color: '#fff', // white labels
+        color: '#fff',
     },
     input: {
-        backgroundColor: '#fff', // white textbox
+        backgroundColor: '#fff',
         borderWidth: 1,
         borderColor: '#444',
         padding: 12,
         marginBottom: 20,
         borderRadius: 8,
-        color: '#000', // black typing text
+        color: '#000',
     },
     loggedInText: {
         marginBottom: 20,
