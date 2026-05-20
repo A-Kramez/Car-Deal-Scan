@@ -26,24 +26,27 @@ export default function AnalyzeDeal() {
         color: '#000'
     }
 
+    // Prevents empty required fields from being submitted
     async function analyzeDeal() {
         if (!make || !model || !engineSize || !price || !mileage) {
             alert('Please fill all required fields')
             return
         }
 
+        // Shows loading state and clears previous results
         setLoading(true)
         setAnalysis(null)
         setEbayResults(null)
 
+        // Sends vehicle information to the FastAPI backend
         try {
             const response = await fetch(`${API_URL}/analyze-deal`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
+                body: JSON.stringify({ // Converts frontend form data into JSON format
                     make: make.toLowerCase(),
                     model,
-                    engine_size: parseFloat(engineSize),
+                    engine_size: parseFloat(engineSize),// Converts text input into numbers
                     mileage: parseInt(mileage),
                     price: parseInt(price),
                     year: year ? parseInt(year) : null,
@@ -51,13 +54,16 @@ export default function AnalyzeDeal() {
                 })
             })
 
+            // save results for display and converts backend response into a JavaScript object
             const data = await response.json()
             setAnalysis(data)
 
+            //API call used to retrieve live eBay listings
             const ebayResponse = await fetch(
                 `${API_URL}/ebay-search?make=${make}&model=${model}&year=${year || ''}&limit=5`
             )
 
+            // Stores eBay comparison results for display and converts backend response into a JavaScript object
             const ebayData = await ebayResponse.json()
             setEbayResults(ebayData)
 
@@ -69,12 +75,14 @@ export default function AnalyzeDeal() {
         setLoading(false)
     }
 
+    
     async function saveDeal() {
-        if (!analysis) {
+        if (!analysis) { // Prevents users from saving before a deal has actually been analyzed
             alert('Please analyze the deal before saving')
             return
         }
 
+        // Retrieves the currently logged in user from supabase
         const { data: userData } = await supabase.auth.getUser()
         const currentUser = userData.user
 
@@ -83,9 +91,10 @@ export default function AnalyzeDeal() {
             return
         }
 
+        
         const { error } = await supabase
             .from('saved_deals')
-            .insert([{
+            .insert([{ // Inserts the analyzed vehicle data into the Supabase saved_deals table
                 user_id: currentUser.id,
                 make,
                 model,
@@ -106,16 +115,19 @@ export default function AnalyzeDeal() {
     }
 
     return (
-        <KeyboardAvoidingView
+        // Prevents the mobile keyboard from covering input fields while typing
+        
+        <KeyboardAvoidingView 
             style={{ flex: 1, backgroundColor: '#000' }}
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             keyboardVerticalOffset={20}
         >
             <ScrollView
-                keyboardShouldPersistTaps="handled"
+                keyboardShouldPersistTaps="handled" // Allows buttons and touch events to work correctly
                 style={{ flex: 1 }}
                 contentContainerStyle={{ padding: 20, paddingBottom: 100 }}
             >
+                {/* Main page header */}
                 <View
                     style={{
                         backgroundColor: '#1f2933',
@@ -134,7 +146,7 @@ export default function AnalyzeDeal() {
                 </View>
 
                 <Pressable
-                    onPress={() => router.back()}
+                    onPress={() => router.back()} {/* Returns the user to the previous screen */}
                     style={{
                         backgroundColor: '#222',
                         paddingVertical: 10,
@@ -160,12 +172,13 @@ export default function AnalyzeDeal() {
                     placeholderTextColor="#666"
                     value={description}
                     onChangeText={setDescription}
-                    multiline
+                    multiline // Allows larger text input over multiple lines
                     textAlignVertical="top"
                     style={[inputStyle, { height: 120 }]}
                 />
 
-                <Button title={loading ? 'Analyzing...' : 'Analyze Deal'} onPress={analyzeDeal} />
+
+                <Button title={loading ? 'Analyzing...' : 'Analyze Deal'} onPress={analyzeDeal} /> {/* Button changes text while backend analysis is running */}
 
                 {analysis && (
                     <View style={{
@@ -180,6 +193,8 @@ export default function AnalyzeDeal() {
                             Analysis Result
                         </Text>
 
+
+                        {/* Main pricing result returned by the backend */}
                         <Text style={{ color: '#fff', fontSize: 26, fontWeight: 'bold', marginTop: 6 }}>
                             {analysis.deal_analysis?.rating}
                         </Text>
@@ -199,7 +214,7 @@ export default function AnalyzeDeal() {
                         </Text>
 
                         <Text style={{ color: '#fff', marginTop: 6 }}>
-                            Comparable cars: {analysis.samples}
+                            Comparable cars: {analysis.samples}{/* number of samples used for analysis */}
                         </Text>
 
                         <Text style={{ color: '#fff', marginTop: 6 }}>
@@ -208,7 +223,8 @@ export default function AnalyzeDeal() {
 
                         <View style={{ height: 1, backgroundColor: '#333', marginVertical: 14 }} />
 
-                        <Text style={{ color: '#fff', fontWeight: 'bold' }}>
+                        
+                        <Text style={{ color: '#fff', fontWeight: 'bold' }}>{/* NLP keyword analysis results */}
                             Description checks
                         </Text>
 
@@ -220,7 +236,7 @@ export default function AnalyzeDeal() {
 
                         <Text style={{ color: '#fff', marginTop: 6 }}>
                             Positives: {analysis.description_analysis?.positives?.length > 0
-                                ? analysis.description_analysis.positives.join(', ')
+                                ? analysis.description_analysis.positives.join(', ') {/* join(', ') converts the array of keywords into readable comma separated text */}
                                 : 'None found'}
                         </Text>
 
@@ -229,6 +245,7 @@ export default function AnalyzeDeal() {
                     </View>
                 )}
 
+                {/* Displays live eBay comparison listings */}
                 {ebayResults && (
                     <View style={{
                         marginTop: 18,
@@ -246,6 +263,8 @@ export default function AnalyzeDeal() {
                             Live fixed-price listings over GBP 1000
                         </Text>
 
+
+                        {/* Loops through each returned eBay listin and displays them as separate cards */}
                         {ebayResults.items && ebayResults.items.length > 0 ? (
                             ebayResults.items.map((item, index) => (
                                 <View key={index} style={{ marginBottom: 14 }}>
@@ -257,7 +276,7 @@ export default function AnalyzeDeal() {
                                         GBP {item.price} | {item.condition}
                                     </Text>
 
-                                    <Pressable onPress={() => Linking.openURL(item.url)}>
+                                    <Pressable onPress={() => Linking.openURL(item.url)}> {/* Opens the selected eBay listing in the browser */}
                                         <Text style={{ color: '#60a5fa', marginTop: 4 }}>
                                             Open eBay listing
                                         </Text>
@@ -266,7 +285,7 @@ export default function AnalyzeDeal() {
                             ))
                         ) : (
                             <Text style={{ color: '#aaa' }}>
-                                No similar eBay listings found.
+                                    No similar eBay listings found. {/* fallback message */}
                             </Text>
                         )}
                     </View>

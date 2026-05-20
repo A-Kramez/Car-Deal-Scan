@@ -6,6 +6,8 @@ from ebay_api import search_ebay_listings
 
 app = FastAPI()
 
+# allow communication between frontend and the FastAPI backend by allowing cross-origin requests
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -49,8 +51,10 @@ POSITIVES = [
 ]
 
 def analyse_description(description: str):
+    #Converts description to lowercase
     text = description.lower() if description else ""
 
+    # Finds matching positive and negative phrases
     red_flags = [word for word in RED_FLAGS if word in text]
     positives = [word for word in POSITIVES if word in text]
 
@@ -59,6 +63,7 @@ def analyse_description(description: str):
         "positives": positives,
     }
 
+# Development/testing route used to verify that the backend can successfully connect to the database
 @app.get("/db-test")
 def db_test():
     conn = get_connection()
@@ -72,8 +77,12 @@ def db_test():
 
     return {"vehicle_count": result[0]}
 
+
+# Main backend route used by the frontend when analysing a vehicle listing
 @app.post("/analyze-deal")
 def analyze_deal(payload: dict = Body(...)):
+
+     # Extracts user input sent from the frontend
     make = payload.get("make")
     model = payload.get("model")
     engine_size = float(payload.get("engine_size"))
@@ -84,10 +93,12 @@ def analyze_deal(payload: dict = Body(...)):
     year = payload.get("year")
     year = int(year) if year else None
 
+    # Runs pricing analysis and NLP description checks
     market_data = get_market_stats(make, model, engine_size, mileage, year)
-    deal = calculate_deal_score(price, market_data)
-    description_analysis = analyse_description(description)
+    deal = calculate_deal_score(price, market_data) # from pricing.py
+    description_analysis = analyse_description(description) #inside main
 
+    # Returns all analysis results back to the frontend
     return {
         "market_price_median": market_data["median_price"] if market_data else None,
         "market_price_average": market_data["avg_price"] if market_data else None,
@@ -97,6 +108,7 @@ def analyze_deal(payload: dict = Body(...)):
         "description_analysis": description_analysis,
     }
 
+#Route used to retrieve live eBay listings
 @app.get("/ebay-search")
 def ebay_search(make: str, model: str, year: int | None = None, limit: int = 5):
     return search_ebay_listings(make, model, year, limit)

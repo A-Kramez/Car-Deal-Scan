@@ -10,8 +10,9 @@ export default function SavedDeals() {
     const [deals, setDeals] = useState([])
     const [analysis, setAnalysis] = useState(null)
     const [ebayResults, setEbayResults] = useState(null)
-    const [loadingId, setLoadingId] = useState(null)
+    const [loadingId, setLoadingId] = useState(null) // Tracks which saved deal is currently being analyzed
 
+    // Retrieves all saved listings belonging to the currently logged in user
     async function fetchDeals() {
         const { data: userData } = await supabase.auth.getUser()
         const currentUser = userData.user
@@ -31,6 +32,7 @@ export default function SavedDeals() {
         else console.log(error)
     }
 
+    // Deletes a saved listing from the database
     async function deleteDeal(id) {
         const { error } = await supabase
             .from('saved_deals')
@@ -46,6 +48,7 @@ export default function SavedDeals() {
         }
     }
 
+    // Sends a saved deal to the backend for pricing analysis and eBay comparison
     async function analyzeSavedDeal(deal) {
         if (!deal.engine_size) {
             alert('This saved deal has no engine size. Please save a newer deal with engine size included.')
@@ -57,23 +60,24 @@ export default function SavedDeals() {
         setEbayResults(null)
 
         try {
-            const response = await fetch(`${API_URL}/analyze-deal`, {
+            const response = await fetch(`${API_URL}/analyze-deal`, { // Calls the FastAPI backend pricing route
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json' }, //json format
                 body: JSON.stringify({
                     make: deal.make.toLowerCase(),
                     model: deal.model,
                     engine_size: deal.engine_size,
                     mileage: deal.mileage_numeric,
                     price: deal.price_numeric,
-                    year: deal.year || null,
-                    description: deal.description || ''
+                    year: deal.year || null, // Sends null if no year exists
+                    description: deal.description || '' // Sends null if no description exists
                 })
             })
 
             const data = await response.json()
             setAnalysis(data)
 
+            // Retrieves live comparable eBay listings
             const ebayResponse = await fetch(
                 `${API_URL}/ebay-search?make=${deal.make}&model=${deal.model}&year=${deal.year || ''}&limit=5`
             )
@@ -89,10 +93,12 @@ export default function SavedDeals() {
         setLoadingId(null)
     }
 
+    // Loads saved deals when the page first opens
     useEffect(() => {
         fetchDeals()
     }, [])
 
+    // Refreshes saved deals whenever the user returns to this screen
     useFocusEffect(
         useCallback(() => {
             fetchDeals()
@@ -100,6 +106,7 @@ export default function SavedDeals() {
     )
 
     return (
+        // Main scrollable page container
         <ScrollView style={{ flex: 1, backgroundColor: '#000' }} contentContainerStyle={{ padding: 20, paddingBottom: 80 }}>
 
             <View
@@ -119,6 +126,7 @@ export default function SavedDeals() {
                 </Text>
             </View>
 
+            
             <Pressable
                 onPress={() => router.back()}
                 style={{
@@ -137,6 +145,7 @@ export default function SavedDeals() {
                 Re-check previously saved listings.
             </Text>
 
+            {/* Message shown when no deals have been saved */}
             {deals.length === 0 && (
                 <View style={{
                     backgroundColor: '#111',
@@ -155,6 +164,7 @@ export default function SavedDeals() {
                 </View>
             )}
 
+            {/* Displays each saved vehicle as a separate card */}
             {deals.map((deal) => (
                 <View
                     key={deal.id}
@@ -177,6 +187,7 @@ export default function SavedDeals() {
                         GBP {deal.price_numeric} | {deal.mileage_numeric} miles
                     </Text>
 
+                    {/* Opens the user inputted vehicle listing URL in the browser */}
                     {deal.source_url && (
                         <Pressable onPress={() => Linking.openURL(deal.source_url)}>
                             <Text style={{ color: '#60a5fa', marginTop: 8 }}>
@@ -202,6 +213,8 @@ export default function SavedDeals() {
                 </View>
             ))}
 
+
+            {/* Analysis results returned from the backend */}
             {analysis && (
                 <View style={{
                     marginTop: 15,
@@ -261,6 +274,7 @@ export default function SavedDeals() {
                 </View>
             )}
 
+            {/* Analysis results ebay listings returned from the backend */}
             {ebayResults && (
                 <View style={{
                     marginTop: 18,

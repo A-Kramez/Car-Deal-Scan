@@ -1,6 +1,6 @@
 from database import get_connection
 
-
+# Minimum number of comparable listings required
 MIN_SAMPLES = 5
 
 
@@ -8,6 +8,7 @@ def run_market_query(cur, make, model, engine_min=None, engine_max=None,
                      mileage_min=None, mileage_max=None,
                      year_min=None, year_max=None):
 
+    # find similar vehicles from the dataset calculate median price, average price, and sample count
     query = """
         SELECT
             percentile_cont(0.5) WITHIN GROUP (ORDER BY price) AS median_price,
@@ -18,6 +19,7 @@ def run_market_query(cur, make, model, engine_min=None, engine_max=None,
         AND LOWER(model) = LOWER(%s)
     """
 
+    #extend params based on what users ha sinputted
     params = [make, model]
 
     if engine_min is not None and engine_max is not None:
@@ -100,6 +102,7 @@ def get_market_stats(make, model, engine_size, mileage, year=None):
             level_3["match_type"] = "Make/model only"
             return level_3
 
+        # If all stages fail, no estimate is returned
         return None
 
     finally:
@@ -109,6 +112,7 @@ def get_market_stats(make, model, engine_size, mileage, year=None):
 
 def calculate_deal_score(listing_price, market_data):
 
+    # Prevents scoring when there is not enough market data
     if market_data is None:
         return {
             "score": None,
@@ -119,9 +123,12 @@ def calculate_deal_score(listing_price, market_data):
     market_price = market_data["median_price"]
     samples = market_data["samples"]
 
+    #Calculates percentage difference between listing price and estimated market value
+    
     difference = market_price - listing_price
     percent = (difference / market_price) * 100
 
+    # Assigns a deal rating based on price difference
     if percent > 20:
         rating = "Excellent Deal"
     elif percent > 10:
@@ -131,6 +138,7 @@ def calculate_deal_score(listing_price, market_data):
     else:
         rating = "Overpriced"
 
+    # Assigns confidence based on number of samples
     if samples > 150:
         confidence = "Very High"
     elif samples > 60:

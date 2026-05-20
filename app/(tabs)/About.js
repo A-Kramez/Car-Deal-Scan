@@ -3,7 +3,10 @@ import { router } from 'expo-router'
 
 export default function About() {
     return (
+        // Scrollable page container used for longer text content
         <ScrollView style={{ flex: 1, backgroundColor: '#000' }} contentContainerStyle={{ padding: 20 }}>
+
+            {/* Page header section */}
             <View
                 style={{
                     backgroundColor: '#1f2933',
@@ -21,6 +24,7 @@ export default function About() {
                 </Text>
             </View>
 
+            {/* Returns the user to the previous screen */}
             <Pressable
                 onPress={() => router.back()}
                 style={{

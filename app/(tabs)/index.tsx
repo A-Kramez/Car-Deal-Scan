@@ -8,7 +8,7 @@ import Home from '../Home.js'
 export default function App() {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
-    const [user, setUser] = useState<any>(null)
+    const [user, setUser] = useState<any>(null) 
 
     const navigation = useNavigation()
 
@@ -21,6 +21,7 @@ export default function App() {
         })
     }, [user])
 
+    // Checks whether a user is already logged in
     useEffect(() => {
         supabase.auth.getUser().then(({ data }) => {
             setUser(data.user)
@@ -37,6 +38,8 @@ export default function App() {
         }
     }, [])
 
+
+    // Creates a new user account using Supabase authentication
     const signUp = async () => {
         const { error } = await supabase.auth.signUp({
             email,
@@ -56,6 +59,7 @@ export default function App() {
         if (error) Alert.alert('Error', 'incorrect email or password')
     }
 
+    // Sends a password reset email to the user
     const resetPassword = async () => {
 
         if (!email) {
@@ -79,6 +83,7 @@ export default function App() {
         await supabase.auth.signOut()
     }
 
+    // Redirects logged in users to the main home screen
     if (user) {
         return <Home user={user} signOut={signOut} />
     }

@@ -5,31 +5,33 @@ import { supabase } from '../../supabaseClient'
 
 export default function TabLayout() {
 
-    const [user, setUser] = useState<any>(null)
+    const [user, setUser] = useState<any>(null) // Stores the currently logged in user
 
     useEffect(() => {
-        supabase.auth.getUser().then(({ data }) => {
+        supabase.auth.getUser().then(({ data }) => { // Checks whether a user is already logged in 
             setUser(data.user)
         })
 
-        const { data: listener } = supabase.auth.onAuthStateChange(
+        const { data: listener } = supabase.auth.onAuthStateChange( // Listens for login/logout changes 
             (_event, session) => {
                 setUser(session?.user ?? null)
             }
         )
 
         return () => {
-            listener.subscription.unsubscribe()
+            listener.subscription.unsubscribe() // Removes the listener when the component unloads
         }
     }, [])
 
+
+    //navigation bar
     return (
         <Tabs
             screenOptions={{
                 headerShown: false,
 
                 tabBarStyle: {
-                    display: user ? 'flex' : 'none',
+                    display: user ? 'flex' : 'none', // Hides the navigation bar when no user is logged in
                     backgroundColor: '#1f2933',
                     borderTopColor: '#333'
                 },
@@ -43,7 +45,7 @@ export default function TabLayout() {
                 options={{
                     title: 'Home',
                     tabBarIcon: ({ color, size }) => (
-                        <Ionicons name="home" size={size} color={color} />
+                        <Ionicons name="home" size={size} color={color} /> //homescreen icon
                     )
                 }}
             />
@@ -53,7 +55,7 @@ export default function TabLayout() {
                 options={{
                     title: 'Analyze',
                     tabBarIcon: ({ color, size }) => (
-                        <Ionicons name="analytics" size={size} color={color} />
+                        <Ionicons name="analytics" size={size} color={color} /> //analysedeal icon
                     )
                 }}
             />
@@ -63,7 +65,7 @@ export default function TabLayout() {
                 options={{
                     title: 'Saved',
                     tabBarIcon: ({ color, size }) => (
-                        <Ionicons name="bookmark" size={size} color={color} />
+                        <Ionicons name="bookmark" size={size} color={color} /> // saveddeals icon
                     )
                 }}
             />
@@ -73,7 +75,7 @@ export default function TabLayout() {
                 options={{
                     title: 'About',
                     tabBarIcon: ({ color, size }) => (
-                        <Ionicons name="information-circle" size={size} color={color} />
+                        <Ionicons name="information-circle" size={size} color={color} /> //about screen icons
                     )
                 }}
             />

@@ -1,0 +1,173 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\bundu\\car-deal-scanner\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\bundu\\car-deal-scanner\\app\\Home.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:app\\Home.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\bundu\\car-deal-scanner\\app\\(tabs)\\About.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:app\\(tabs)\\About.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\bundu\\car-deal-scanner\\app\\(tabs)\\AnalyzeDeal.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:app\\(tabs)\\AnalyzeDeal.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\bundu\\car-deal-scanner\\app\\(tabs)\\index.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:app\\(tabs)\\index.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\bundu\\car-deal-scanner\\app\\(tabs)\\_layout.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:app\\(tabs)\\_layout.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\bundu\\car-deal-scanner\\app\\(tabs)\\SavedDeals.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:app\\(tabs)\\SavedDeals.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\bundu\\car-deal-scanner\\backend\\main.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:backend\\main.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\bundu\\car-deal-scanner\\backend\\ebay_api.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:backend\\ebay_api.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\bundu\\car-deal-scanner\\backend\\pricing.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:backend\\pricing.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "pricing.py",
+              "DocumentMoniker": "C:\\Users\\bundu\\car-deal-scanner\\backend\\pricing.py",
+              "RelativeDocumentMoniker": "backend\\pricing.py",
+              "ToolTip": "C:\\Users\\bundu\\car-deal-scanner\\backend\\pricing.py",
+              "RelativeToolTip": "backend\\pricing.py",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAAAIwAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
+              "WhenOpened": "2026-05-20T11:36:02.382Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "main.py",
+              "DocumentMoniker": "C:\\Users\\bundu\\car-deal-scanner\\backend\\main.py",
+              "RelativeDocumentMoniker": "backend\\main.py",
+              "ToolTip": "C:\\Users\\bundu\\car-deal-scanner\\backend\\main.py",
+              "RelativeToolTip": "backend\\main.py",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAAAG4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
+              "WhenOpened": "2026-05-20T11:36:01.128Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ebay_api.py",
+              "DocumentMoniker": "C:\\Users\\bundu\\car-deal-scanner\\backend\\ebay_api.py",
+              "RelativeDocumentMoniker": "backend\\ebay_api.py",
+              "ToolTip": "C:\\Users\\bundu\\car-deal-scanner\\backend\\ebay_api.py",
+              "RelativeToolTip": "backend\\ebay_api.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGYAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
+              "WhenOpened": "2026-05-20T11:35:58.492Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SavedDeals.js",
+              "DocumentMoniker": "C:\\Users\\bundu\\car-deal-scanner\\app\\(tabs)\\SavedDeals.js",
+              "RelativeDocumentMoniker": "app\\(tabs)\\SavedDeals.js",
+              "ToolTip": "C:\\Users\\bundu\\car-deal-scanner\\app\\(tabs)\\SavedDeals.js",
+              "RelativeToolTip": "app\\(tabs)\\SavedDeals.js",
+              "ViewState": "AgIAABYBAAAAAAAAAADwvxQBAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-20T11:35:29.658Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_layout.tsx",
+              "DocumentMoniker": "C:\\Users\\bundu\\car-deal-scanner\\app\\(tabs)\\_layout.tsx",
+              "RelativeDocumentMoniker": "app\\(tabs)\\_layout.tsx",
+              "ToolTip": "C:\\Users\\bundu\\car-deal-scanner\\app\\(tabs)\\_layout.tsx",
+              "RelativeToolTip": "app\\(tabs)\\_layout.tsx",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAxwAoAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-05-20T11:35:30.666Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "index.tsx",
+              "DocumentMoniker": "C:\\Users\\bundu\\car-deal-scanner\\app\\(tabs)\\index.tsx",
+              "RelativeDocumentMoniker": "app\\(tabs)\\index.tsx",
+              "ToolTip": "C:\\Users\\bundu\\car-deal-scanner\\app\\(tabs)\\index.tsx",
+              "RelativeToolTip": "app\\(tabs)\\index.tsx",
+              "ViewState": "AgIAAGIAAAAAAAAAAAAAwFUAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-05-20T11:35:25.333Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AnalyzeDeal.js",
+              "DocumentMoniker": "C:\\Users\\bundu\\car-deal-scanner\\app\\(tabs)\\AnalyzeDeal.js",
+              "RelativeDocumentMoniker": "app\\(tabs)\\AnalyzeDeal.js",
+              "ToolTip": "C:\\Users\\bundu\\car-deal-scanner\\app\\(tabs)\\AnalyzeDeal.js",
+              "RelativeToolTip": "app\\(tabs)\\AnalyzeDeal.js",
+              "ViewState": "AgIAABIBAAAAAAAAAAAiwB8BAABYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-20T11:35:23.27Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "About.js",
+              "DocumentMoniker": "C:\\Users\\bundu\\car-deal-scanner\\app\\(tabs)\\About.js",
+              "RelativeDocumentMoniker": "app\\(tabs)\\About.js",
+              "ToolTip": "C:\\Users\\bundu\\car-deal-scanner\\app\\(tabs)\\About.js",
+              "RelativeToolTip": "app\\(tabs)\\About.js",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAwBoAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-20T11:35:22.334Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Home.js",
+              "DocumentMoniker": "C:\\Users\\bundu\\car-deal-scanner\\app\\Home.js",
+              "RelativeDocumentMoniker": "app\\Home.js",
+              "ToolTip": "C:\\Users\\bundu\\car-deal-scanner\\app\\Home.js",
+              "RelativeToolTip": "app\\Home.js",
+              "ViewState": "AgIAAEEAAAAAAAAAAAAAwFUAAABuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-20T11:35:05.847Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
